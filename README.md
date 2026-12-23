@@ -11,3 +11,5 @@ The map is fictional. No GPS, real-time tracking or online matchmaking. Only ent
 ## Browser checks
 
 With Node 24, Chrome and Playwright available, run node browser.cjs. Requires Python 3 for a temporary loopback web server.
+
+Use Remove stamp in the journal to undo a mission and its XP. Reload after editing in another tab to avoid overwriting a newer journal. Run npm ci and npm test with Chrome installed.

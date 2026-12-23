@@ -8,10 +8,11 @@ const { chromium } = require("playwright"),
   let b;
   try {
     b = await chromium.launch({ channel: "chrome" });
-    for (let width of [390, 1280]) {
+    for (let width of [320, 390, 768, 1280]) {
       let p = await b.newPage({ viewport: { width, height: 860 } });
       p.setDefaultTimeout(4500);
-      p.on("pageerror", (e) => console.error(e.message));
+      const errors = [];
+      p.on("pageerror", (e) => errors.push(e.message));
       const check = async (name) => {
         assert(
           await p.evaluate(
@@ -19,7 +20,7 @@ const { chromium } = require("playwright"),
           ),
           name,
         );
-        if (width === 1280) {
+        if (process.env.UPDATE_PREVIEWS && width === 1280) {
           await p.waitForTimeout(600);
           await p.screenshot({ path: "preview.png" });
         }
@@ -37,6 +38,11 @@ const { chromium } = require("playwright"),
       assert.equal(await p.locator("#map button").count(), 6);
       await p.click("#journal");
       assert.match(await p.innerText("#entries"), /Golden sky/);
+      p.once("dialog", (d) => d.accept());
+      await p.getByText("Remove stamp").first().click();
+      await p.reload();
+      assert.equal(await p.locator("#map button").count(), 5);
+      assert.deepEqual(errors, []);
       await p.close();
     }
   } finally {

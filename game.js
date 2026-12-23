@@ -44,7 +44,46 @@ const quests = [
 ];
 const $ = (s) => document.querySelector(s),
   key = "field.v1",
-  log = JSON.parse(localStorage.getItem(key) || "[]");
+  log = [];
+let snapshot,
+  blocked = false;
+try {
+  snapshot = localStorage.getItem(key);
+  const entries = JSON.parse(snapshot ?? "[]");
+  if (
+    !Array.isArray(entries) ||
+    entries.length > quests.length ||
+    new Set(entries.map((x) => x.id)).size !== entries.length ||
+    entries.some(
+      (x) =>
+        !Number.isInteger(x.id) ||
+        !quests[x.id] ||
+        !Array.isArray(x.crew) ||
+        !x.crew.every((n) => typeof n === "string") ||
+        typeof x.note !== "string" ||
+        typeof x.date !== "string",
+    )
+  )
+    throw Error();
+  log.push(...entries);
+} catch {
+  blocked = true;
+}
+function persist(entries) {
+  try {
+    if (blocked || snapshot !== localStorage.getItem(key)) throw Error();
+    const raw = JSON.stringify(entries);
+    localStorage.setItem(key, raw);
+    snapshot = raw;
+    log.splice(0, log.length, ...entries);
+    return true;
+  } catch {
+    alert(
+      "Journal unchanged. Check storage or reload to see changes from another tab.",
+    );
+    return false;
+  }
+}
 let current = 0;
 function draw(i) {
   current = i;
@@ -65,7 +104,7 @@ function draw(i) {
     .querySelectorAll("button")
     .forEach((b) => b.remove());
   quests.forEach(([name, , , x, y], j) => {
-    if (j === 5 && log.length < 2) return;
+    if (j === 5 && log.length < 2 && !log.some((x) => x.id === 5)) return;
     let pin = document.createElement("button");
     pin.style.left = x + "%";
     pin.style.top = y + "%";
@@ -95,8 +134,13 @@ $("form").onsubmit = (e) => {
     return;
   }
   if (log.some((x) => x.id === current)) return;
-  log.push({ id: current, crew, note, date: new Date().toLocaleDateString() });
-  localStorage.setItem(key, JSON.stringify(log));
+  if (
+    !persist([
+      ...log,
+      { id: current, crew, note, date: new Date().toLocaleDateString() },
+    ])
+  )
+    return;
   draw(current);
   $("#status").textContent =
     "Stamped! " +
@@ -112,7 +156,15 @@ $("#journal").onclick = () => {
       p = document.createElement("p");
     h.textContent = x.date + " / " + quests[x.id][0];
     p.textContent = x.crew.join(" + ") + " — " + x.note;
-    entries.append(h, p);
+    let undo = document.createElement("button");
+    undo.textContent = "Remove stamp";
+    undo.onclick = () => {
+      if (!confirm("Remove this memory and its XP?")) return;
+      if (!persist(log.filter((y) => y.id !== x.id))) return;
+      $("dialog").close();
+      draw(x.id === 5 && log.length < 2 ? 0 : x.id);
+    };
+    entries.append(h, p, undo);
   }
   $("dialog").showModal();
 };
@@ -122,3 +174,7 @@ draw(
     ? 0
     : quests.findIndex((_, i) => !log.some((x) => x.id === i)),
 );
+
+if (blocked)
+  $("#status").textContent =
+    "Journal unavailable. Your existing storage will be preserved.";
