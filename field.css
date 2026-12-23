@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f7f2de;
+  color: #163c32;
+  width: min(1120px, 91vw);
+  margin: auto;
+  font: 18px/1.4 system-ui;
+}
+header,
+main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6vw;
+}
+header {
+  padding: 22px 0;
+  border-bottom: 2px solid;
+}
+strong {
+  font-size: 26px;
+  letter-spacing: -2px;
+}
+button,
+input,
+textarea {
+  color: inherit;
+  border: 1.5px solid;
+  border-radius: 10px;
+  background: transparent;
+  padding: 12px;
+  font: inherit;
+}
+button {
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover,
+#finish {
+  background: #173d31;
+  color: white;
+}
+main {
+  margin: 48px 0;
+}
+section {
+  width: 52%;
+}
+h1,
+h2 {
+  font: 900 clamp(60px, 8vw, 115px)/0.86 Georgia;
+  letter-spacing: -0.075em;
+  margin: 24px 0;
+}
+h2 {
+  font-size: 52px;
+  line-height: 1;
+}
+small,
+b {
+  font: bold 14px monospace;
+  letter-spacing: 1px;
+}
+article,
+dialog {
+  background: #fffcf0;
+  padding: clamp(20px, 3.2vw, 48px);
+  border: 2px solid;
+  border-radius: 24px;
+  box-shadow: 6px 6px #173d31;
+  width: 43%;
+  color: inherit;
+}
+#map {
+  position: relative;
+  background: #e6e1be;
+  border: 2px solid;
+  border-radius: 20px;
+  overflow: hidden;
+}
+svg {
+  display: block;
+  width: 100%;
+}
+#map button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 12%;
+  aspect-ratio: 1;
+  padding: 0;
+  background: #fff9dd;
+  color: #173d31;
+  font: 800 clamp(15px, 2vw, 24px) monospace;
+  box-shadow: 0 4px #173d31;
+}
+#map button[aria-pressed="true"] {
+  background: #ff693a;
+  transform: translate(-50%, -50%) rotate(-12deg) scale(1.15);
+}
+label {
+  display: block;
+  margin: 20px 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+input,
+textarea,
+#finish {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  font: 16px system-ui;
+}
+#status:empty {
+  display: none;
+}
+dialog {
+  width: min(550px, 90vw);
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #173d31bb;
+}
+#entries p {
+  padding-bottom: 16px;
+  border-bottom: 1px dashed;
+}
+@media (max-width: 800px) {
+  main {
+    display: block;
+    margin: 24px 0;
+  }
+  article,
+  section {
+    width: 100%;
+  }
+  article {
+    margin: 20px 0;
+  }
+  strong {
+    font-size: 21px;
+  }
+  h1 br {
+    display: none;
+  }
+  h1 {
+    font-size: 44px;
+  }
+  h2 {
+    font-size: 36px;
+  }
+  header button {
+    font-size: 13px;
+  }
+}

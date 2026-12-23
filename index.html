@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sidequest • Field club</title>
+    <link rel="stylesheet" href="field.css" />
+  </head>
+  <body>
+    <header>
+      <strong>✹ sidequest</strong><button id="journal">Field journal ↗</button>
+    </header>
+    <main>
+      <section>
+        <small id="level"></small>
+        <h1>Out of <br />the loop.</h1>
+        <p>Pick a pin. Take a friend. Bring back a story.</p>
+        <div id="map" aria-label="Illustrated adventure map">
+          <svg viewBox="0 0 520 340" aria-hidden="true">
+            <defs>
+              <pattern
+                id="grid"
+                width="24"
+                height="24"
+                patternUnits="userSpaceOnUse"
+              >
+                <path d="M24 0H0V24" fill="none" stroke="#315b4830" />
+              </pattern>
+            </defs>
+            <rect width="520" height="340" fill="url(#grid)" />
+            <path
+              fill="#b6cd88"
+              d="M0 30Q70 110 130 55T270 0H0M520 102Q396 40 348 200T175 340H520"
+            />
+            <path
+              d="M-30 235Q62 120 168 203T306 118 560 14"
+              stroke="#64b6cf"
+              stroke-width="40"
+              fill="none"
+            />
+            <path
+              d="M54 87Q139 16 211 126T400 98 464 246 248 298 83 262 54 87Z"
+              stroke="#173b31"
+              stroke-width="3"
+              stroke-dasharray="5 8"
+              fill="none"
+            />
+            <g fill="#30654a">
+              <path
+                id="tree"
+                d="M0 0l-14 28h10v7h8v-7h10Z"
+                transform="translate(320 214)"
+              />
+              <use href="#tree" x="23" y="10" />
+              <use href="#tree" x="-15" y="21" />
+              <use href="#tree" x="-261" y="-190" />
+              <use href="#tree" x="-230" y="-200" />
+            </g>
+            <text x="20" y="318" font-family="monospace">F I E L D / 0 1</text>
+          </svg>
+        </div>
+      </section>
+      <article>
+        <small id="number"></small>
+        <h2 id="title"></h2>
+        <p id="brief"></p>
+        <b id="reward"></b>
+        <form>
+          <label
+            >Crew names, separated by commas<input
+              required
+              maxlength="80"
+              id="crew"
+              placeholder="You, Sam" /></label
+          ><label
+            >What will you remember?<textarea
+              id="note"
+              required
+              maxlength="440"
+              rows="3"
+              placeholder="The light, the bus ride, the last bite…"
+            ></textarea></label
+          ><button id="finish">Stamp adventure ↗</button>
+        </form>
+        <p id="status" role="status"></p>
+      </article>
+    </main>
+    <dialog>
+      <button id="closeBtn">Close ×</button>
+      <h2>Field notes</h2>
+      <div id="entries"></div>
+    </dialog>
+    <script src="game.js"></script>
+  </body>
+</html>
