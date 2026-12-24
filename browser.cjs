@@ -42,6 +42,13 @@ const { chromium } = require("playwright"),
       await p.getByText("Remove stamp").first().click();
       await p.reload();
       assert.equal(await p.locator("#map button").count(), 5);
+      await p.evaluate(() => localStorage.setItem("field.v1", "{broken"));
+      await p.reload();
+      assert.match(await p.innerText("#status"), /Journal unavailable/);
+      await p.fill("#crew", "A, B");
+      await p.fill("#note", "New entry");
+      await p.click("#finish");
+      assert.equal(await p.evaluate(() => localStorage.getItem("field.v1")), "{broken");
       assert.deepEqual(errors, []);
       await p.close();
     }
